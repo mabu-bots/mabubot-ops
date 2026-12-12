@@ -1,0 +1,56 @@
+[
+  {
+    "id": "weekly_plan",
+    "title": "📅 今週の予定",
+    "body": "今週の{community_name}の予定です。\n\n{events}\n\n雑談のお題は毎日出しています。話したいときだけどうぞ。ROM専・覗くだけも歓迎です。",
+    "draftKind": "discord_post"
+  },
+  {
+    "id": "midweek_poll",
+    "title": "🗳️ みんなに質問",
+    "body": "{question}",
+    "draftKind": "discord_post"
+  },
+  {
+    "id": "weekend_event",
+    "title": "🎉 イベント告知",
+    "body": "{title}\n\n日時: {datetime}\n場所: {place}\n参加方法: 募集メッセージのボタンで表明してください。\n\n初めての方もこの機会にどうぞ。",
+    "draftKind": "discord_post"
+  },
+  {
+    "id": "recruit_monthly",
+    "title": "🌙 メンバー募集中！",
+    "body": "{community_name}は自分のペースで楽しめるDiscordコミュニティです。\n雑談 / ゲーム / 音楽 / 画像・動画 / スレッド自由。\n話したい時だけ話してOK、ROM専も歓迎です。\n\n初見さんも、Discord初めての人もどうぞ。\n参加はこちら: {invite_url}",
+    "draftKind": "discord_post"
+  },
+  {
+    "id": "weekly_review",
+    "title": "🌙 週の振り返り",
+    "body": "今週もありがとうございました。\n\n・新規参加: {joined}人\n・よく賑わった場所: {top_channel}\n・イベント参加: {event_attendees}人\n\n来週も自分のペースでどうぞ。予定は月曜にお知らせします。",
+    "draftKind": "discord_post"
+  },
+  {
+    "id": "x_event",
+    "title": "🎉 イベント告知",
+    "body": "🎉 イベント告知\n\n{title}\n日時: {datetime}\n場所: {community_name} {place}\n参加方法: Discordの募集ボタンから\n\n初めての方もこの機会にどうぞ👇\n{invite_url}",
+    "draftKind": "x_post"
+  },
+  {
+    "id": "x_bot_intro",
+    "title": "🤖 Bot紹介",
+    "body": "🤖 {community_name}のBot紹介\n\n{bot_name}: {feature}\n\nサーバーの中で使えます。気になったら覗いてみてください。\n{invite_url}",
+    "draftKind": "x_post"
+  },
+  {
+    "id": "note_monthly",
+    "title": "月刊{community_name}だより",
+    "body": "# 月刊{community_name}だより\n\n## 今月の{community_name}\n\n- メンバー数: {member_count}人\n- 実施したイベント: {events}\n\n## 人気の話題\n\n（ここに今月の様子を加筆してください。個人が特定できる発言の引用は、本人の許可があるものだけにしてください）\n\n## 来月の予定\n\n{next_month}\n\n## 参加はこちら\n\n{invite_url}",
+    "draftKind": "note_article"
+  },
+  {
+    "id": "event_report",
+    "title": "イベントレポート",
+    "body": "# {title} を開催しました\n\n- 日時: {datetime}\n- 参加人数: {attendees}人\n\n## 当日の様子\n\n（ここに当日の様子を加筆してください。スクショは参加者の許可とIDへの配慮を確認してから載せてください）\n\n## 次回予告\n\n次回も{community_name}でお知らせします。\n参加はこちら: {invite_url}",
+    "draftKind": "event_report"
+  }
+]

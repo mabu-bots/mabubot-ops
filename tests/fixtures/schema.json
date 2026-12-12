@@ -1,0 +1,82 @@
+[
+  {
+    "type": "index",
+    "name": "idx_ops_drafts_guild",
+    "sql": "CREATE INDEX idx_ops_drafts_guild ON ops_drafts (guild_id, status)"
+  },
+  {
+    "type": "index",
+    "name": "idx_ops_schedules_guild",
+    "sql": "CREATE INDEX idx_ops_schedules_guild ON ops_schedules (guild_id, enabled)"
+  },
+  {
+    "type": "index",
+    "name": "idx_polls_open",
+    "sql": "CREATE INDEX idx_polls_open ON polls (closed, ends_at_ms)"
+  },
+  {
+    "type": "index",
+    "name": "idx_recruits_open",
+    "sql": "CREATE INDEX idx_recruits_open ON recruits (closed, starts_at_ms)"
+  },
+  {
+    "type": "table",
+    "name": "autorole",
+    "sql": "CREATE TABLE autorole ( guild_id TEXT NOT NULL, role_id TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (guild_id, role_id) )"
+  },
+  {
+    "type": "table",
+    "name": "ops_drafts",
+    "sql": "CREATE TABLE ops_drafts ( id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL, kind TEXT NOT NULL, title TEXT, body TEXT NOT NULL, target_channel_id TEXT, status TEXT NOT NULL DEFAULT 'pending', published_url TEXT, created_at TEXT NOT NULL, decided_at TEXT, decided_by TEXT )"
+  },
+  {
+    "type": "table",
+    "name": "ops_runs",
+    "sql": "CREATE TABLE ops_runs ( id INTEGER PRIMARY KEY AUTOINCREMENT, schedule_id TEXT NOT NULL, guild_id TEXT NOT NULL, run_key TEXT NOT NULL, started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL, detail TEXT, UNIQUE(schedule_id, run_key) )"
+  },
+  {
+    "type": "table",
+    "name": "ops_schedules",
+    "sql": "CREATE TABLE ops_schedules ( id TEXT PRIMARY KEY, guild_id TEXT NOT NULL, kind TEXT NOT NULL, days TEXT, time TEXT NOT NULL, channel_id TEXT, template_id TEXT NOT NULL, params TEXT, mode TEXT NOT NULL DEFAULT 'auto', enabled INTEGER NOT NULL DEFAULT 1, last_run_key TEXT, last_status TEXT, fail_streak INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL )"
+  },
+  {
+    "type": "table",
+    "name": "ops_stats_daily",
+    "sql": "CREATE TABLE ops_stats_daily ( guild_id TEXT NOT NULL, date TEXT NOT NULL, member_count INTEGER, joined INTEGER NOT NULL DEFAULT 0, left_count INTEGER NOT NULL DEFAULT 0, message_count INTEGER NOT NULL DEFAULT 0, top_channels TEXT NOT NULL DEFAULT '[]', events_held INTEGER NOT NULL DEFAULT 0, event_attendees INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (guild_id, date) )"
+  },
+  {
+    "type": "table",
+    "name": "poll_votes",
+    "sql": "CREATE TABLE poll_votes ( poll_id TEXT NOT NULL, user_id TEXT NOT NULL, option_idx INTEGER NOT NULL, PRIMARY KEY (poll_id, user_id) )"
+  },
+  {
+    "type": "table",
+    "name": "polls",
+    "sql": "CREATE TABLE polls ( id TEXT PRIMARY KEY, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, message_id TEXT NOT NULL, question TEXT NOT NULL, options TEXT NOT NULL, ends_at_ms INTEGER NOT NULL, created_by TEXT NOT NULL, closed INTEGER NOT NULL DEFAULT 0 )"
+  },
+  {
+    "type": "table",
+    "name": "recruit_members",
+    "sql": "CREATE TABLE recruit_members ( recruit_id TEXT NOT NULL, user_id TEXT NOT NULL, joined_at_ms INTEGER NOT NULL, PRIMARY KEY (recruit_id, user_id) )"
+  },
+  {
+    "type": "table",
+    "name": "recruits",
+    "sql": "CREATE TABLE recruits ( id TEXT PRIMARY KEY, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, message_id TEXT NOT NULL, title TEXT NOT NULL, max_members INTEGER NOT NULL, starts_at_ms INTEGER NOT NULL, description TEXT, created_by TEXT NOT NULL, closed INTEGER NOT NULL DEFAULT 0 )"
+  },
+  {
+    "type": "table",
+    "name": "sqlite_sequence",
+    "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+  },
+  {
+    "type": "table",
+    "name": "timers",
+    "sql": "CREATE TABLE timers ( id TEXT PRIMARY KEY, guild_id TEXT NOT NULL, channel_id TEXT NOT NULL, user_id TEXT NOT NULL, message TEXT NOT NULL, fires_at_ms INTEGER NOT NULL, created_at_ms INTEGER NOT NULL )"
+  },
+  {
+    "type": "table",
+    "name": "welcome",
+    "sql": "CREATE TABLE welcome ( guild_id TEXT PRIMARY KEY, channel_id TEXT NOT NULL, message TEXT, updated_at TEXT NOT NULL )"
+  }
+]

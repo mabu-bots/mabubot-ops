@@ -1,0 +1,21 @@
+# systemd unit template. Adjust User, WorkingDirectory and the node
+# path, copy to /etc/systemd/system/mabubot-ops.service, then:
+#   systemctl daemon-reload && systemctl enable --now mabubot-ops
+[Unit]
+Description=mabubot-ops Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discord-bot
+WorkingDirectory=/opt/mabubot-ops
+EnvironmentFile=/opt/mabubot-ops/.env
+ExecStart=/usr/bin/node dist/src/index.js
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
