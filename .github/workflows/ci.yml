@@ -2,18 +2,14 @@
 name: CI
 
 # push は main のみに絞り、PRブランチの push と pull_request による二重起動を防ぐ。
-# ドキュメントのみの変更では起動しない。
+# paths-ignore は付けない: 履歴を置き換える force push ではパス判定で
+# 起動自体が抑止され、CI が一度も走らない状態になったため。
 on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   pull_request:
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
